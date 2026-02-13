@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="km">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IT.SUPPORT DUC</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg0:#07040d; --bg1:#0b0716; --bg2:#0f0a1f;
+      --card: rgba(255, 255, 255, .06);
+      --card2: rgba(255, 255, 255, .09);
+      --text: rgba(255, 255, 255, .92);
+      --muted: rgba(255, 255, 255, .7);
+      --line: rgba(255, 255, 255, .14);
+      --purple:#a78bfa; --magenta:#d946ef; --cyan:#22d3ee;
+      --shadow: 0 18px 55px rgba(0, 0, 0, .45);
+      --radius2: 24px;
+      --container: 1120px;
+    }
+
+    body[data-theme="light"] {
+      --bg0:#f7f6ff; --bg1:#fbfbff; --bg2:#f1f2ff;
+      --card: rgba(0, 0, 0, .04);
+      --card2: rgba(0, 0, 0, .06);
+      --text: rgba(13, 20, 35, .92);
+      --muted: rgba(13, 20, 35, .68);
+      --line: rgba(13, 20, 35, .12);
+      --shadow: 0 16px 45px rgba(13, 20, 35, .14);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      font-family: "Kantumruy Pro", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background:
+        radial-gradient(900px 520px at 15% 12%, rgba(167, 139, 250, .20), transparent 60%),
+        radial-gradient(820px 520px at 85% 18%, rgba(217, 70, 239, .16), transparent 60%),
+        radial-gradient(920px 520px at 55% 100%, rgba(34, 211, 238, .10), transparent 65%),
+        linear-gradient(120deg, var(--bg0), var(--bg1) 50%, var(--bg2));
+    }
+
+    .bgCracks{
+      position: fixed;
+      inset: -20%;
+      pointer-events: none;
+      opacity: .55;
+      filter: blur(.2px);
+      background:
+        linear-gradient(135deg, transparent 0 48%, rgba(167, 139, 250, .12) 48.2% 48.6%, transparent 49% 100%),
+        linear-gradient(35deg, transparent 0 61%, rgba(217, 70, 239, .10) 61.2% 61.6%, transparent 62% 100%),
+        linear-gradient(160deg, transparent 0 38%, rgba(34, 211, 238, .08) 38.2% 38.6%, transparent 39% 100%);
+      mix-blend-mode: screen;
+      transform: rotate(-2deg);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container{
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 22px 18px 70px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    .topbar{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0 16px;
+    }
+    .brand{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 240px;
+    }
+    .logo{
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255, 255, 255, .35), transparent 55%),
+        linear-gradient(135deg, rgba(167, 139, 250, .95), rgba(217, 70, 239, .90), rgba(34, 211, 238, .65));
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .16);
+      display: grid;
+      place-items: center;
+    }
+    .logo img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .logo::after{
+      content: "";
+      position: absolute;
+      inset: -45%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.42), transparent);
+      transform: rotate(25deg);
+      animation: shine 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes shine{
+      0%{ transform: translateX(-40%) rotate(25deg); opacity: 0; }
+      25%{ opacity: .55; }
+      60%{ transform: translateX(40%) rotate(25deg); opacity: 0; }
+      100%{ opacity: 0; }
+    }
+    .brand h1{
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: .4px;
+      line-height: 1.2;
+    }
+    .brand p{
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .actions{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn{
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--card2), var(--card));
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.18);
+      transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+      user-select: none;
+      backdrop-filter: blur(10px);
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      border-color: rgba(167, 139, 250, .45);
+      box-shadow: 0 16px 40px rgba(0,0,0,.25);
+    }
+    .btn i{ color: var(--muted); }
+
+    /* Hero */
+    .hero{
+      display: grid;
+      grid-template-columns: 1.18fr .82fr;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .heroCard, .infoCard{
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.05));
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      padding: 18px 18px;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+    }
+
+    .heroCard::before{
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background:
+        radial-gradient(800px 260px at 25% 0%, rgba(167, 139, 250, .22), transparent 60%),
+        radial-gradient(800px 260px at 70% 0%, rgba(217, 70, 239, .18), transparent 60%);
+      pointer-events: none;
+    }
+
+    .heroContent{
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .badge{
+      width: fit-content;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      backdrop-filter: blur(10px);
+    }
+
+    .heroTitle{
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: .2px;
+    }
+    .heroTitle span{
+      background: linear-gradient(90deg, var(--purple), var(--magenta), var(--cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .heroText{
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 60ch;
+    }
+
+    .pillRow{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .pill{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      font-size: 13px;
+      backdrop-filter: blur(10px);
+    }
+    .pill i{
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(167, 139, 250, .22), rgba(217, 70, 239, .16));
+      border: 1px solid var(--line);
+    }
+
+    .infoTop{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .infoTop h3{
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .status{
+      font-size: 12px;
+      border: 1px solid var(--line);
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(167, 139, 250, .12);
+    }
+
+    .statGrid{
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .stat{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      border-radius: 18px;
+      padding: 12px 12px;
+      backdrop-filter: blur(10px);
+    }
+    .stat b{ display:block; font-size: 18px; letter-spacing: .2px; }
+    .stat span{ display:block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .section{ margin-top: 18px; }
+    .sectionHead{
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 18px 0 10px;
+    }
+    .sectionHead h2{ margin:0; font-size: 18px; letter-spacing: .2px; }
+    .sectionHead p{ margin:0; color: var(--muted); font-size: 13px; }
+
+    /* Team */
+    .grid{
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card{
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.05));
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+      transform: translateY(0);
+      transition: transform .16s ease, border-color .16s ease;
+      backdrop-filter: blur(12px);
+    }
+    .card:hover{ transform: translateY(-2px); border-color: rgba(167, 139, 250, .50); }
+
+    .cardHeader{
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .avatar{
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.18);
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255,255,255,.35), transparent 55%),
+        linear-gradient(135deg, rgba(167, 139, 250, .35), rgba(217, 70, 239, .24));
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex: 0 0 auto;
+      box-shadow: 0 10px 24px rgba(0,0,0,.25);
+      position: relative;
+    }
+    .avatar img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .avatar span{
+      font-weight: 800;
+      letter-spacing: .6px;
+      color: rgba(255,255,255,.95);
+      text-shadow: 0 10px 20px rgba(0,0,0,.25);
+      font-size: 14px;
+      display: none;
+    }
+
+    .who h3{ margin: 0; font-size: 15px; line-height: 1.2; }
+    .who p{ margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+
+    .metaRow{
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip{
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      backdrop-filter: blur(10px);
+    }
+
+    .contactRow{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .miniBtn{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding: 9px 10px;
+      border-radius: 14px;
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      font-size: 12px;
+      transition: transform .15s ease, border-color .15s ease;
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+    }
+    .miniBtn:hover{ transform: translateY(-1px); border-color: rgba(34, 211, 238, .40); }
+    .miniBtn i{ color: var(--muted); }
+
+    /* Services */
+    .serviceGrid{
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .service{
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.05));
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      padding: 16px 14px;
+      backdrop-filter: blur(12px);
+    }
+    .serviceTop{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .serviceIcon{
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: linear-gradient(135deg, rgba(167, 139, 250, .22), rgba(217, 70, 239, .18));
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      box-shadow: 0 10px 26px rgba(0,0,0,.22);
+    }
+    .service h3{ margin: 0; font-size: 15px; }
+    .service p{ margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+
+    footer{
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero{ grid-template-columns: 1fr; }
+      .grid{ grid-template-columns: repeat(2, 1fr); }
+      .serviceGrid{ grid-template-columns: 1fr; }
+      .statGrid{ grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 620px){
+      .grid{ grid-template-columns: 1fr; }
+      .statGrid{ grid-template-columns: 1fr; }
+      .heroTitle{ font-size: 26px; }
+      .brand{ min-width: auto; }
+      .actions .btn span{ display: none; }
+    }
+
+    .reveal{ opacity: 0; transform: translateY(10px); }
+    .reveal.show{ opacity: 1; transform: translateY(0); transition: opacity .55s ease, transform .55s ease; }
+
+    /* =========================
+       ✅ FIX OVERLAP IN DASHBOARD
+       ========================= */
+    .infoCard{
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .statGrid{
+      width: 100%;
+      align-items: stretch;
+    }
+    .contactCard{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 10px 28px rgba(0,0,0,.18);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+
+<body data-theme="dark">
+  <div class="bgCracks"></div>
+
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-label="Logo">
+          <img id="logoImg" alt="Logo">
+        </div>
+        <div>
+          <h1>IT.SUPPORT DUC</h1>
+          <p>Support • Maintenance • Network</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="btnTheme" type="button" title="Toggle Theme">
+          <i class="fa-solid fa-moon"></i>
+          <span id="themeText">Night</span>
+        </button>
+        <a class="btn" href="#team" title="Team">
+          <i class="fa-solid fa-people-group"></i>
+          <span>Team</span>
+        </a>
+        <a class="btn" href="#services" title="Services">
+          <i class="fa-solid fa-list-check"></i>
+          <span>Services</span>
+        </a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="heroCard reveal">
+        <div class="heroContent">
+          <div class="badge"><i class="fa-solid fa-shield-halved"></i> IT Support • Fast • Modern</div>
+          <h2 class="heroTitle">សេវាកម្ម <span>IT Support</span> សម្រាប់ការងារប្រចាំថ្ងៃ</h2>
+          <p class="heroText">
+            គេហទំព័រនេះបង្ហាញពីរចនាសម្ព័ន្ធក្រុមការងារ និងសេវាកម្មដែលយើងធ្វើ
+            ដើម្បីជួយអ្នកដោះស្រាយបញ្ហា Computer / Program / Internet យ៉ាងឆាប់រហ័ស។
+          </p>
+
+          <div class="pillRow">
+            <div class="pill"><i class="fa-solid fa-screwdriver-wrench"></i> ជួសជុល Computer</div>
+            <div class="pill"><i class="fa-solid fa-gear"></i> ដំឡើងកម្មវិធី</div>
+            <div class="pill"><i class="fa-solid fa-wifi"></i> ដោះស្រាយ Internet</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="infoCard reveal">
+        <div class="infoTop">
+          <h3>Dashboard</h3>
+          <div class="status" id="status">Online</div>
+        </div>
+
+        <div class="statGrid">
+          <div class="stat"><b>24/7</b><span>Support</span></div>
+          <div class="stat"><b>Fast</b><span>Response</span></div>
+          <div class="stat"><b>Pro</b><span>Team</span></div>
+        </div>
+
+        <!-- ✅ replaced inner .card with contactCard to avoid overlap -->
+        <div class="contactCard">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <div>
+              <div style="font-weight:700;">Contact Center</div>
+              <div style="font-size:12px; color:var(--muted); margin-top:2px;">Call / Telegram</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <a class="btn" href="#team" style="padding:10px 11px; border-radius:14px;" title="View Team">
+                <i class="fa-solid fa-address-book"></i>
+              </a>
+            </div>
+          </div>
+
+          <div style="margin-top:10px; font-size:12px; color:var(--muted);">
+            * សមាជិកទាំងអស់មាន Call និង Telegram នៅខាងក្រោម
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" id="team">
+      <div class="sectionHead">
+        <div>
+          <h2>រចនាសម្ព័ន្ធក្រុមការងារ</h2>
+          <p>ចុច Call ឬ Telegram ដើម្បីទាក់ទងបានភ្លាមៗ</p>
+        </div>
+      </div>
+
+      <div class="grid" id="teamGrid"></div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="sectionHead">
+        <div>
+          <h2>ការងារដែលធ្វើ</h2>
+          <p>សេវាកម្មសំខាន់ៗ 3 ប្រភេទ</p>
+        </div>
+      </div>
+
+      <div class="serviceGrid">
+        <div class="service reveal">
+          <div class="serviceTop">
+            <div class="serviceIcon"><i class="fa-solid fa-computer"></i></div>
+            <h3>ជួសជុល Computer</h3>
+          </div>
+          <p>ពិនិត្យ Hardware/Software, ល្បឿនយឺត, Blue Screen, កម្ដៅខ្លាំង និងការថែទាំទូទៅ។</p>
+        </div>
+
+        <div class="service reveal">
+          <div class="serviceTop">
+            <div class="serviceIcon"><i class="fa-solid fa-gear"></i></div>
+            <h3>ដំឡើងកម្មវិធី</h3>
+          </div>
+          <p>ដំឡើង Office, Driver, Printer, Antivirus និងកម្មវិធីផ្សេងៗតាមតម្រូវការ។</p>
+        </div>
+
+        <div class="service reveal">
+          <div class="serviceTop">
+            <div class="serviceIcon"><i class="fa-solid fa-wifi"></i></div>
+            <h3>ដោះស្រាយបញ្ហា Internet</h3>
+          </div>
+          <p>ដោះស្រាយ Wi-Fi យឺត/ដាច់, កំណត់ Router, បញ្ហា DNS/IP, LAN និងការតភ្ជាប់បណ្តាញ។</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> IT.SUPPORT DUC</div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <span id="clock"></span>
+        <span style="opacity:.6;">•</span>
+        <a class="btn" href="#team" style="padding:8px 10px; border-radius:12px;">
+          <i class="fa-solid fa-arrow-up"></i><span>Top</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // =========================
+    // ✅ IMAGE PATHS
+    // =========================
+    const logoSrc = "./image/logo.png";
+
+    const team = [
+      { name: "ផន ផូ", gender: "ប្រុស", phone: "0969290959", tg: "Phornpho",  photo: "./image/i3.jpg" },
+      { name: "ញ៉ន ចន្ធូ", gender: "ស្រី",  phone: "0965706427", tg: "DEE2024108", photo: "./image/i1.jpg" },
+      { name: "វន ស្រីអែម", gender: "ស្រី",  phone: "0979891097", tg: "Sreyem3355", photo: "./image/i2.jpg" },
+      { name: "ពុត វិសាល", gender: "ប្រុស", phone: "0884605501", tg: "Kboysal01",  photo: "./image/i4.png" },
+      { name: "ឆន ពៅ", gender: "ប្រុស", phone: "0972484295", tg: "pov1111rs",   photo: "./image/i5.jpg" },
+      { name: "សល់ សំអុល", gender: "ប្រុស", phone: "068512023",  tg: "solsomaol",  photo: "./image/i6.jpg" }
+    ];
+
+    function initialsKh(name){
+      const cleaned = (name || "").replace(/\s+/g, "").trim();
+      return cleaned.slice(0, 2) || "IT";
+    }
+    function genderChip(g){
+      const icon = g.includes("ស្រី") ? "fa-venus" : "fa-mars";
+      return `<span class="chip"><i class="fa-solid ${icon}"></i> ${g}</span>`;
+    }
+
+    // Apply logo
+    const logoImg = document.getElementById("logoImg");
+    logoImg.src = logoSrc;
+    logoImg.onerror = () => { logoImg.style.display = "none"; };
+
+    // Render team
+    const teamGrid = document.getElementById("teamGrid");
+    teamGrid.innerHTML = team.map(m => {
+      const telLink = `tel:${m.phone.replace(/\s+/g, "")}`;
+      const tgLink  = `https://t.me/${m.tg.replace("@", "")}`;
+      const displayTg = m.tg.startsWith("@") ? m.tg : "@" + m.tg;
+
+      return `
+        <article class="card reveal">
+          <div class="cardHeader">
+            <div class="avatar" aria-label="Member avatar">
+              <img src="${m.photo}" alt="${m.name}"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <span>${initialsKh(m.name)}</span>
+            </div>
+            <div class="who">
+              <h3>${m.name}</h3>
+              <p>IT Support • Team Member</p>
+            </div>
+          </div>
+
+          <div class="metaRow">
+            ${genderChip(m.gender)}
+            <span class="chip"><i class="fa-solid fa-phone"></i> ${m.phone}</span>
+            <span class="chip"><i class="fa-brands fa-telegram"></i> ${displayTg}</span>
+          </div>
+
+          <div class="contactRow">
+            <a class="miniBtn" href="${telLink}" title="Call ${m.name}">
+              <i class="fa-solid fa-phone"></i> Call
+            </a>
+            <a class="miniBtn" href="${tgLink}" target="_blank" rel="noopener" title="Telegram ${m.name}">
+              <i class="fa-brands fa-telegram"></i> Telegram
+            </a>
+            <button class="miniBtn" type="button" data-copy="${m.phone}" title="Copy phone">
+              <i class="fa-solid fa-copy"></i> Copy
+            </button>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    // Copy phone
+    document.addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-copy]");
+      if(!btn) return;
+      const txt = btn.getAttribute("data-copy") || "";
+      try{
+        await navigator.clipboard.writeText(txt);
+        btn.innerHTML = `<i class="fa-solid fa-check"></i> Copied`;
+        setTimeout(() => btn.innerHTML = `<i class="fa-solid fa-copy"></i> Copy`, 1100);
+      }catch{
+        alert("Copy មិនបាន។ សូម Copy ដោយដៃ: " + txt);
+      }
+    });
+
+    // Theme toggle
+    const btnTheme = document.getElementById("btnTheme");
+    const themeText = document.getElementById("themeText");
+
+    function setTheme(mode){
+      document.body.setAttribute("data-theme", mode);
+      const icon = btnTheme.querySelector("i");
+      if(mode === "light"){
+        icon.className = "fa-solid fa-sun";
+        themeText.textContent = "Day";
+      }else{
+        icon.className = "fa-solid fa-moon";
+        themeText.textContent = "Night";
+      }
+      localStorage.setItem("theme", mode);
+    }
+
+    const savedTheme = localStorage.getItem("theme");
+    setTheme(savedTheme || "dark");
+
+    btnTheme.addEventListener("click", () => {
+      const current = document.body.getAttribute("data-theme");
+      setTheme(current === "dark" ? "light" : "dark");
+    });
+
+    // Year + Clock
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const clockEl = document.getElementById("clock");
+    function tick(){
+      const d = new Date();
+      const hh = String(d.getHours()).padStart(2,'0');
+      const mm = String(d.getMinutes()).padStart(2,'0');
+      const ss = String(d.getSeconds()).padStart(2,'0');
+      clockEl.textContent = `${hh}:${mm}:${ss}`;
+    }
+    tick(); setInterval(tick, 1000);
+
+    // Reveal animation
+    const reveals = Array.from(document.querySelectorAll(".reveal"));
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add("show");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+
+    // Status pulse
+    const status = document.getElementById("status");
+    let online = true;
+    setInterval(()=>{
+      online = !online;
+      status.textContent = online ? "Online" : "Ready";
+      status.style.background = online ? "rgba(167,139,250,.12)" : "rgba(34,211,238,.10)";
+    }, 5000);
+  </script>
+</body>
+</html>
